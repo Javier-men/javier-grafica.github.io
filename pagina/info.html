@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Información</title>
+
+  <!-- Enlaces externos -->
+  <link rel="stylesheet" href="info.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.116.1/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.118.1/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+  <!-- MENÚ SUPERIOR -->
+  <header class="site-header">
+    <div class="menu-bar">
+      <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="#">Historia</a>
+        <a href="galeria2.html">Galería</a>
+        <a href="#">Eventos</a>
+        <a href="prueba3d.html">Modelo 3D</a>
+        <a href="info.html">Información</a>
+      </nav>
+    </div>
+  </header>
+
+  <h2 class="section-title">INFORMACIÓN</h2>
+
+  <!-- Modelo 3D -->
+  <div id="glb-model"></div>
+
+  <div class="content-overlay split-layout">
+  <div class="location-box">
+    <iframe
+     src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d747.7376027421773!2d-66.5791224!3d-18.4715727!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93fce1add5455ecf%3A0x7dfeae21780a2748!2sSimon%20Pati%C3%B1o!5e1!3m2!1ses-419!2sbo!4v1748398663461!5m2!1ses-419!2sbo" 
+      width="100%"
+      height="100%"
+      style="border: 0; border-radius: 10px"
+      allowfullscreen=""
+      loading="lazy"
+    ></iframe>
+  </div>
+
+  <div class="separator"></div>
+
+  <div class="contact-info">
+    <h3>Información de Contacto</h3>
+    <p><strong>Correo:</strong> contacto@patino.bo</p>
+    <p><strong>Teléfono:</strong> +591 123 456 789</p>
+    <p><strong>Dirección:</strong> Uncía, Potosí - Bolivia</p>
+  </div>
+</div>
+
+  <!-- Frase inferior -->
+  <div class="facts-box">
+    <strong>¿Sabías que...?</strong> Simón I. Patiño fue apodado <em>"el Rey del Estaño"</em> porque llegó a controlar hasta el <strong>50% de la producción mundial</strong> de este metal durante el siglo XX.
+  </div>
+
+  <!-- Script separado -->
+  <script src="info.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

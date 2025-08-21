@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+.site-header {
+  background: url('https://cdn.glitch.global/38a0e0de-af93-406f-9fda-ac7f86f43880/header-bg.jpg?v=1748310612807') no-repeat center center/cover;
+  height: 100vh;
+  position: relative;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.menu-bar {
+  position: relative;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.inicio-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.menu {
+  position: absolute;
+  top: 55px;
+  left: 15px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+}
+
+.menu.active {
+  display: flex;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  margin: 10px 0;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: #ffd700;
+}
+
+.hero-text {
+  margin: auto;
+  max-width: 800px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 40px;
+  border-radius: 10px;
+}
+
+.hero-text h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  color: #ffd700;
+}
+
+.hero-text p {
+  font-size: 1.2em;
+  line-height: 1.6;
+}
+
+/* Pantallas grandes */
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .menu-bar {
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    background-color: rgba(34, 34, 34, 0.9); /* fondo sobrio */
+    
+     
+  }
+
+  .menu {
+    position: static;
+    display: flex !important;
+    flex-direction: row;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .menu a {
+    margin: 0 20px;
+  }
+}

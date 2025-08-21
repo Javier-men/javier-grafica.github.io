@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrusel Circular 360°</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #0b0b0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      perspective: 1200px;
+      font-family: sans-serif;
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 800px;
+      height: 500px;
+      transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition: transform 1s ease;
+    }
+
+    .card {
+      position: absolute;
+      width: 180px;
+      height: 260px;
+      top: 120px;
+      left: 310px;
+      transform-style: preserve-3d;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card.active {
+      transform: scale(1.4) !important;
+      z-index: 999;
+      box-shadow: 0 0 30px #00f0ff;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 30px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .btn {
+      background: #00f0ff;
+      border: none;
+      padding: 10px 20px;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+    
+
+  <div class="carousel-container" id="carousel">
+    <!-- 15 imágenes en círculo -->
+    <!-- Puedes reemplazar las URLs con tus propias imágenes -->
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="prev">⟵</button>
+    <button class="btn" id="next">⟶</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    const carousel = document.getElementById('carousel');
+    const imageCount = 15;
+    const radius = 1200;
+    const cards = [];
+
+    // Crear 15 tarjetas alrededor del centro
+    for (let i = 0; i < imageCount; i++) {
+      const angle = (360 / imageCount) * i;
+      const card = document.createElement('div');
+      card.classList.add('card');
+      const img = document.createElement('img');
+      img.src = `https://picsum.photos/id/${100 + i}/400/600`;
+      card.appendChild(img);
+
+      const rad = angle * (Math.PI / 180);
+      const x = Math.sin(rad) * radius;
+      const z = Math.cos(rad) * radius;
+
+      gsap.set(card, {
+        transform: `translateX(${x}px) translateZ(${z}px) rotateY(${angle}deg)`
+      });
+
+      carousel.appendChild(card);
+      cards.push(card);
+    }
+
+    // Rotación del carrusel
+    let currentRotation = 1;
+    const rotateStep = 360 / imageCount;
+
+    document.getElementById('next').addEventListener('click', () => {
+      currentRotation -= rotateStep;
+      gsap.to(carousel, {
+        duration: 1,
+        rotateY: currentRotation,
+        ease: 'power2.inOut'
+      });
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      currentRotation += rotateStep;
+      gsap.to(carousel, {
+        duration: 1,
+        rotateY: currentRotation,
+        ease: 'power2.inOut'
+      });
+    });
+
+    // Expansión al hacer clic
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const isActive = card.classList.contains('active');
+        cards.forEach(c => c.classList.remove('active'));
+        if (!isActive) {
+          card.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

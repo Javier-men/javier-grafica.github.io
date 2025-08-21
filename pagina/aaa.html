@@ -1,0 +1,67 @@
+Md. Nahidur Rahman Nahid, [9/7/2025 20:03]
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive 3D Image Slider</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .carousel {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            transform-style: preserve-3d;
+            transform: rotateX(0deg) rotateY(0deg);
+            transition: transform 0.1s linear;
+        }
+
+        .carousel img {
+            position: absolute;
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotateY(var(--angle)) translateZ(400px);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="carousel" id="carousel">
+        <img src="https://picsum.photos/id/1015/300/200" style="--angle: 0deg" />
+        <img src="https://picsum.photos/id/1025/300/200" style="--angle: 60deg" />
+        <img src="https://picsum.photos/id/1035/300/200" style="--angle: 120deg" />
+        <img src="https://picsum.photos/id/1045/300/200" style="--angle: 180deg" />
+        <img src="https://picsum.photos/id/1055/300/200" style="--angle: 240deg" />
+        <img src="https://picsum.photos/id/1065/300/200" style="--angle: 300deg" />
+    </div>
+
+    <script>
+    const carousel = document.getElementById('carousel');
+
+    document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 360;
+        const y = -(e.clientY / window.innerHeight - 0.5) * 180;
+        carousel.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
+    });
+</script>
+
+</body>
+
+</html>

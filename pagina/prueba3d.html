@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa de Simón I. Patiño - Uncía</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/108/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.108/examples/js/loaders/GLTFLoader.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: url("fondo.jpg") no-repeat center center/cover; /* Fondo */
+    }
+    #modelo3d {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* Evita bloquear clics si hay contenido detrás */
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="menu-bar">
+      <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="#">Historia</a>
+        <a href="galeria2.html">Galería</a>
+        <a href="#">Eventos</a>
+        <a href="prueba3d.html">Modelo 3D</a>
+        <a href="info.html">Información</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor del modelo 3D -->
+  <div id="modelo3d"></div>
+
+  <script>
+    let scene = new THREE.Scene();
+    let camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    let renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.getElementById("modelo3d").appendChild(renderer.domElement);
+
+    // Luces
+    let light = new THREE.AmbientLight(0xffffff, 1);
+    scene.add(light);
+    let directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+    directionalLight.position.set(5, 5, 5);
+    scene.add(directionalLight);
+
+    // Cargar modelo
+    let loader = new THREE.GLTFLoader();
+    let modelo;
+    loader.load("untitled.glb", function(gltf) {
+      modelo = gltf.scene;
+      modelo.position.set(0, -1, 0);
+      modelo.scale.set(1, 1, 1);
+      scene.add(modelo);
+    });
+
+    camera.position.z = 5;
+
+    // Animación
+    function animate() {
+      requestAnimationFrame(animate);
+      if (modelo) {
+        modelo.rotation.y += 0.01;
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Ajuste de ventana
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
